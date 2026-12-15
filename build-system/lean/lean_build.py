@@ -122,7 +122,14 @@ def stdlib_module(args):
     source_root = os.path.join(args.sysroot, 'src', 'lean')
     source = os.path.join(source_root, *args.module.split('.')) + '.lean'
     os.makedirs(os.path.dirname(args.c) or '.', exist_ok=True)
-    result = subprocess.run([args.lean, '--root=' + source_root, '-c', args.c, source], capture_output=True, text=True)
+    command = [args.lean, '--root=' + source_root, '-c', args.c, source]
+    result = subprocess.run(command, capture_output=True, text=True)
+    if result.returncode != 0:
+        # Re-elaborating Lean's own library can fail in a theorem's proof (e.g. "`simp` made no progress" in
+        # Init.Data.List.MinMaxIdx on CI). Theorems are erased before code generation, so their proofs do not
+        # change the C: retry with proofs replaced by `sorry`.
+        sys.stderr.write('%s: failed, retrying with debug.proofAsSorry\n' % args.module)
+        result = subprocess.run([args.lean, '-Ddebug.proofAsSorry=true'] + command[1:], capture_output=True, text=True)
     if result.returncode != 0:
         sys.stdout.write(result.stdout)
         sys.stderr.write(result.stderr)

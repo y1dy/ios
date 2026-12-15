@@ -1,0 +1,50 @@
+# Quick check of only the Lean part of the build (the step that failed with "`simp` made no progress"),
+# so a fix can be tested without waiting for the full 1h20m IPA build.
+
+name: Quick Lean check
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "Runner label; it must have the Xcode version from versions.json"
+        required: true
+        default: "xcode-27"
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 120
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Select the Xcode from versions.json
+        run: |
+          XCODE_VERSION="$(python3 -c 'import json; print(json.load(open("versions.json"))["xcode"])')"
+          XCODE_PATH="/Applications/Xcode_${XCODE_VERSION}.app"
+          if [ ! -d "$XCODE_PATH" ]; then
+            echo "::error::$XCODE_PATH is not on this runner. Installed: $(echo /Applications/Xcode_*.app)"
+            exit 1
+          fi
+          sudo xcode-select -s "$XCODE_PATH/Contents/Developer"
+          if [ -L /Applications/Xcode.app ] || [ ! -e /Applications/Xcode.app ]; then
+            sudo ln -sfn "$XCODE_PATH" /Applications/Xcode.app
+          fi
+          xcodebuild -version
+
+      - name: Build only the Lean targets
+        run: |
+          build-system/WGXcodeConfig.sh
+          python3 -c 'import os, sys; sys.path.insert(0, "build-system/Make"); from BazelLocation import locate_bazel; open(os.environ["RUNNER_TEMP"] + "/bazel_path", "w").write(locate_bazel(base_path=os.getcwd(), cache_host_or_path=None, cache_dir=None))'
+          BAZEL="$(cat "$RUNNER_TEMP/bazel_path")"
+          echo "bazel: $BAZEL"
+          "$BAZEL" build -c opt --verbose_failures --keep_going \
+            //build-system/lean:lean_stdlib_c \
+            //submodules/TelegramCore/SyncCore:SyncCoreBindings \
+            //submodules/TelegramCore/SyncCore:LeanSyncCoreC
