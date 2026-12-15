@@ -22,14 +22,9 @@ workflows:
           fi
       - name: Build only the Lean targets
         script: |
-          build-system/WGXcodeConfig.sh
-          python3 -c 'import os, sys; sys.path.insert(0, "build-system/Make"); from BazelLocation import locate_bazel; open(os.environ["CM_BUILD_DIR"] + "/.bazel_path", "w").write(locate_bazel(base_path=os.getcwd(), cache_host_or_path=None, cache_dir=None))'
-          BAZEL="$(cat "$CM_BUILD_DIR/.bazel_path")"
-          echo "bazel: $BAZEL"
-          "$BAZEL" build -c opt --verbose_failures --keep_going \
-            //build-system/lean:lean_stdlib_c \
-            //submodules/TelegramCore/SyncCore:SyncCoreBindings \
-            //submodules/TelegramCore/SyncCore:LeanSyncCoreC
+          [ -f build-system/wraithgram-configuration.json ] || cp build-system/wraithgram-configuration.example.json build-system/wraithgram-configuration.json
+          export WG_BAZEL_CACHE=""
+          build-system/WGBuild.sh --target=//submodules/TelegramCore/SyncCore:LeanSyncCoreC
 
   build-ipa:
     name: Build IPA for re-signing
@@ -77,14 +72,8 @@ workflows:
           PY
       - name: Quick Lean check
         script: |
-          build-system/WGXcodeConfig.sh
-          python3 -c 'import os, sys; sys.path.insert(0, "build-system/Make"); from BazelLocation import locate_bazel; open(os.environ["CM_BUILD_DIR"] + "/.bazel_path", "w").write(locate_bazel(base_path=os.getcwd(), cache_host_or_path=None, cache_dir=None))'
-          BAZEL="$(cat "$CM_BUILD_DIR/.bazel_path")"
-          echo "bazel: $BAZEL"
-          "$BAZEL" build -c opt --verbose_failures --keep_going \
-            //build-system/lean:lean_stdlib_c \
-            //submodules/TelegramCore/SyncCore:SyncCoreBindings \
-            //submodules/TelegramCore/SyncCore:LeanSyncCoreC
+          export WG_BAZEL_CACHE=""
+          build-system/WGBuild.sh --target=//submodules/TelegramCore/SyncCore:LeanSyncCoreC
       - name: Build IPA
         script: |
           export WG_BAZEL_CACHE=""

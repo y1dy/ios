@@ -39,12 +39,8 @@ jobs:
           xcodebuild -version
 
       - name: Build only the Lean targets
+        env:
+          WG_BAZEL_CACHE: ""
         run: |
-          build-system/WGXcodeConfig.sh
-          python3 -c 'import os, sys; sys.path.insert(0, "build-system/Make"); from BazelLocation import locate_bazel; open(os.environ["RUNNER_TEMP"] + "/bazel_path", "w").write(locate_bazel(base_path=os.getcwd(), cache_host_or_path=None, cache_dir=None))'
-          BAZEL="$(cat "$RUNNER_TEMP/bazel_path")"
-          echo "bazel: $BAZEL"
-          "$BAZEL" build -c opt --verbose_failures --keep_going \
-            //build-system/lean:lean_stdlib_c \
-            //submodules/TelegramCore/SyncCore:SyncCoreBindings \
-            //submodules/TelegramCore/SyncCore:LeanSyncCoreC
+          [ -f build-system/wraithgram-configuration.json ] || cp build-system/wraithgram-configuration.example.json build-system/wraithgram-configuration.json
+          build-system/WGBuild.sh --target=//submodules/TelegramCore/SyncCore:LeanSyncCoreC
