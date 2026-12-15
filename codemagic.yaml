@@ -55,6 +55,24 @@ workflows:
           if [ -L /Applications/Xcode.app ] || [ ! -e /Applications/Xcode.app ]; then
             sudo ln -sfn "$XCODE_APP" /Applications/Xcode.app
           fi
+      - name: Prepare Metal Toolchain
+        script: |
+          if [ ! -d /Volumes/MetalToolchainCryptex ]; then
+            METAL_DMG="$(ls -t /System/Library/AssetsV2/com_apple_MobileAsset_MetalToolchain/*.asset/AssetData/Restore/*.dmg 2>/dev/null | head -n 1 || true)"
+            if [ -z "$METAL_DMG" ]; then
+              xcodebuild -downloadComponent MetalToolchain
+              METAL_DMG="$(ls -t /System/Library/AssetsV2/com_apple_MobileAsset_MetalToolchain/*.asset/AssetData/Restore/*.dmg 2>/dev/null | head -n 1 || true)"
+            fi
+            if [ -n "$METAL_DMG" ]; then
+              hdiutil attach "$METAL_DMG" -mountpoint /Volumes/MetalToolchainCryptex -nobrowse -quiet || sudo hdiutil attach "$METAL_DMG" -mountpoint /Volumes/MetalToolchainCryptex -nobrowse -quiet || true
+            fi
+          fi
+          METAL_REAL=/Volumes/MetalToolchainCryptex/Metal.xctoolchain/usr/bin/metal
+          if [ -x "$METAL_REAL" ]; then
+            sudo ln -sf "$METAL_REAL" "$(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain/usr/bin/metal"
+          fi
+          xcrun metal --version
+          xcrun -f metallib
       - name: Write configuration
         script: |
           mkdir -p build-output
@@ -70,10 +88,6 @@ workflows:
           config["bundle_id"] = os.environ["BUNDLE_ID"].strip()
           json.dump(config, open("build-system/wraithgram-configuration.json", "w"), indent=2)
           PY
-      - name: Quick Lean check
-        script: |
-          export WG_BAZEL_CACHE=""
-          build-system/WGBuild.sh --target=//submodules/TelegramCore/SyncCore:LeanSyncCoreC
       - name: Build IPA
         script: |
           export WG_BAZEL_CACHE=""
