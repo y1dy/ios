@@ -4,9 +4,7 @@ workflows:
     instance_type: mac_mini_m2
     max_build_duration: 60
     environment:
-      xcode: 27.2
-      vars:
-        WG_BAZEL_CACHE: ""
+      xcode: latest
     scripts:
       - name: Initialize submodules
         script: |
@@ -16,6 +14,7 @@ workflows:
         script: |
           df -h /
           xcodebuild -version
+          xcodebuild -version | grep -q "Xcode 27\.2" || { echo "ERROR: expected Xcode 27.2"; exit 1; }
           XCODE_DEV_DIR="$(xcode-select -p)"
           XCODE_APP="${XCODE_DEV_DIR%/Contents/Developer}"
           if [ -L /Applications/Xcode.app ] || [ ! -e /Applications/Xcode.app ]; then
@@ -37,7 +36,7 @@ workflows:
     instance_type: mac_mini_m2
     max_build_duration: 120
     environment:
-      xcode: 27.2
+      xcode: latest
       # Optional: if you add TELEGRAM_API_ID and TELEGRAM_API_HASH in Codemagic Environment variables
       # under a group named "telegram", uncomment the two lines below:
       # groups:
@@ -45,7 +44,6 @@ workflows:
       vars:
         BUNDLE_ID: "com.y1dy.kyrogram"
         BUILD_NUMBER: "1"
-        WG_BAZEL_CACHE: ""
         WG_BUILD_LOG: "build-output/wg-build.log"
     scripts:
       - name: Initialize submodules
@@ -56,6 +54,7 @@ workflows:
         script: |
           df -h /
           xcodebuild -version
+          xcodebuild -version | grep -q "Xcode 27\.2" || { echo "ERROR: expected Xcode 27.2"; exit 1; }
           XCODE_DEV_DIR="$(xcode-select -p)"
           XCODE_APP="${XCODE_DEV_DIR%/Contents/Developer}"
           if [ -L /Applications/Xcode.app ] || [ ! -e /Applications/Xcode.app ]; then
@@ -78,6 +77,7 @@ workflows:
           PY
       - name: Build IPA
         script: |
+          export WG_BAZEL_CACHE=""
           build-system/WGBuildResign.sh "$BUILD_NUMBER"
     artifacts:
       - build-output/ipa/Wraithgram-for-resign.ipa
