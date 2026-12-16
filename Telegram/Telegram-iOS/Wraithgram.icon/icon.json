@@ -11,8 +11,8 @@
           "glass" : true
         },
         {
-          "name" : "AngelWings",
-          "image-name" : "AngelWings.png",
+          "name" : "Katana",
+          "image-name" : "Katana.png",
           "glass" : false
         }
       ],
