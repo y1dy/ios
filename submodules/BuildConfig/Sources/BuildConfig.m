@@ -297,6 +297,16 @@ static void wgKeepReadableWhileLocked(NSArray<NSURL *> *directories, NSURL *root
 + (NSURL * _Nullable)appGroupContainerURLForAppGroup:(NSString * _Nonnull)appGroupName baseAppBundleId:(NSString * _Nonnull)baseAppBundleId {
     NSFileManager *fileManager = [NSFileManager defaultManager];
     NSURL *container = [fileManager containerURLForSecurityApplicationGroupIdentifier:appGroupName];
+    if (container == nil && baseAppBundleId.length != 0) {
+        // WRAITH: no app group, as when a free Apple ID signed the app. Keep the data in the app's own
+        // Application Support folder, so that the main app starts.
+        NSURL *support = [[fileManager URLsForDirectory:NSApplicationSupportDirectory inDomains:NSUserDomainMask] firstObject];
+        if (support != nil) {
+            NSURL *local = [[support URLByAppendingPathComponent:@"WGLocalGroup" isDirectory:YES] URLByAppendingPathComponent:baseAppBundleId isDirectory:YES];
+            [fileManager createDirectoryAtURL:local withIntermediateDirectories:YES attributes:nil error:nil];
+            return local;
+        }
+    }
     // The flag belongs to the resolved group; make sure the resolution ran.
     BOOL borrowed = [[self appGroupNameForBaseAppBundleId:baseAppBundleId] isEqualToString:appGroupName] && wgAppGroupIsBorrowed;
     if (container == nil || !borrowed || baseAppBundleId.length == 0) {
