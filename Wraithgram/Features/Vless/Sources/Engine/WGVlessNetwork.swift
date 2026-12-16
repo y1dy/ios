@@ -129,7 +129,7 @@ enum WGVlessSubscriptionFetcher {
             }
             let session = URLSession(configuration: configuration)
             var request = URLRequest(url: url)
-            request.setValue("Kyro/1.0 (iOS)", forHTTPHeaderField: "User-Agent")
+            request.setValue("KYROGRAM/1.0 (iOS)", forHTTPHeaderField: "User-Agent")
             request.setValue("*/*", forHTTPHeaderField: "Accept")
             if WGVlessSettings.sendHwid.value {
                 request.setValue(WGVlessSettings.installationId(), forHTTPHeaderField: "x-hwid")

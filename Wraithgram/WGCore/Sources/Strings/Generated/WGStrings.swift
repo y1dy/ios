@@ -262,12 +262,12 @@ public enum WGStrings {
                 return WGLocalization.shared.format("antiDelete.history.importDone", [("added", added), ("skipped", skipped)])
             }
 
-            /// This is not a Kyro history file, or it is damaged.
+            /// This is not a KYROGRAM history file, or it is damaged.
             public static var importInvalid: Swift.String {
                 return WGLocalization.shared.string("antiDelete.history.importInvalid")
             }
 
-            /// The file was made by a newer Kyro (format {version}). Update the app.
+            /// The file was made by a newer KYROGRAM (format {version}). Update the app.
             public static func importNewer(version: Swift.String) -> Swift.String {
                 return WGLocalization.shared.format("antiDelete.history.importNewer", [("version", version)])
             }
@@ -965,7 +965,7 @@ public enum WGStrings {
                 return WGLocalization.shared.string("appearance.font.familiesHeader")
             }
 
-            /// The font of the whole app. Applies after Kyro restarts.
+            /// The font of the whole app. Applies after KYROGRAM restarts.
             public static var info: Swift.String {
                 return WGLocalization.shared.string("appearance.font.info")
             }
@@ -4313,7 +4313,7 @@ public enum WGStrings {
                     return WGLocalization.shared.string("cameraMasks.studio.error.notFound")
                 }
 
-                /// This is not a Kyro mask file
+                /// This is not a KYROGRAM mask file
                 public static var package: Swift.String {
                     return WGLocalization.shared.string("cameraMasks.studio.error.package")
                 }
@@ -4698,7 +4698,7 @@ public enum WGStrings {
         }
 
         public enum Output {
-            /// Data exported from Telegram with Kyro.
+            /// Data exported from Telegram with KYROGRAM.
             public static var about: Swift.String {
                 return WGLocalization.shared.string("chatExport.output.about")
             }
@@ -5383,18 +5383,18 @@ public enum WGStrings {
             return WGLocalization.shared.string("core.requiresRestart")
         }
 
-        /// The change applies after Kyro restarts.
+        /// The change applies after KYROGRAM restarts.
         public static var requiresRestartFooter: Swift.String {
             return WGLocalization.shared.string("core.requiresRestartFooter")
         }
 
         public enum Import {
-            /// This is not a Kyro settings file, or the file is damaged.
+            /// This is not a KYROGRAM settings file, or the file is damaged.
             public static var invalidFormat: Swift.String {
                 return WGLocalization.shared.string("core.import.invalidFormat")
             }
 
-            /// This file was made by a newer version of Kyro (format {version}). Update the app to import it.
+            /// This file was made by a newer version of KYROGRAM (format {version}). Update the app to import it.
             public static func unsupportedVersion(version: Swift.String) -> Swift.String {
                 return WGLocalization.shared.format("core.import.unsupportedVersion", [("version", version)])
             }
@@ -7027,7 +7027,7 @@ public enum WGStrings {
                 return WGLocalization.shared.string("interface.badge.backgroundSolid")
             }
 
-            /// Kyro
+            /// KYROGRAM
             public static var bundledName: Swift.String {
                 return WGLocalization.shared.string("interface.badge.bundledName")
             }
@@ -8341,7 +8341,7 @@ public enum WGStrings {
                 return WGLocalization.shared.string("interface.menu.wideTabBar")
             }
 
-            /// Kyro
+            /// KYROGRAM
             public static var wraithIconName: Swift.String {
                 return WGLocalization.shared.string("interface.menu.wraithIconName")
             }
@@ -8572,13 +8572,13 @@ public enum WGStrings {
     }
 
     public enum Menu {
-        /// Kyro
+        /// KYROGRAM
         public static var title: Swift.String {
             return WGLocalization.shared.string("menu.title")
         }
 
         public enum About {
-            /// Kyro is based on Telegram for iOS and is distributed under the GNU GPL version 2.
+            /// KYROGRAM is based on Telegram for iOS and is distributed under the GNU GPL version 2.
             public static var licenseFooter: Swift.String {
                 return WGLocalization.shared.string("menu.about.licenseFooter")
             }
@@ -8603,7 +8603,7 @@ public enum WGStrings {
                 return WGLocalization.shared.string("menu.about.thirdPartyFooter")
             }
 
-            /// Libraries inside Kyro and their licenses
+            /// Libraries inside KYROGRAM and their licenses
             public static var thirdPartyInfo: Swift.String {
                 return WGLocalization.shared.string("menu.about.thirdPartyInfo")
             }
@@ -8655,7 +8655,7 @@ public enum WGStrings {
                 return WGLocalization.shared.string("menu.category.more")
             }
 
-            /// VPN, fake gifts and Kyro settings
+            /// VPN, fake gifts and KYROGRAM settings
             public static var moreInfo: Swift.String {
                 return WGLocalization.shared.string("menu.category.moreInfo")
             }
@@ -9013,7 +9013,7 @@ public enum WGStrings {
                 return WGLocalization.shared.string("menu.root.categories")
             }
 
-            /// Kyro {version}
+            /// KYROGRAM {version}
             public static func footer(version: Swift.String) -> Swift.String {
                 return WGLocalization.shared.format("menu.root.footer", [("version", version)])
             }
@@ -9135,7 +9135,7 @@ public enum WGStrings {
                 return WGLocalization.shared.string("menu.settings.exportFailed")
             }
 
-            /// Save all Kyro settings to a file
+            /// Save all KYROGRAM settings to a file
             public static var exportInfo: Swift.String {
                 return WGLocalization.shared.string("menu.settings.exportInfo")
             }
@@ -9195,12 +9195,12 @@ public enum WGStrings {
                 return WGLocalization.shared.plural("menu.settings.importUnmatchedAccounts", count: count, [])
             }
 
-            /// Kyro Language
+            /// KYROGRAM Language
             public static var language: Swift.String {
                 return WGLocalization.shared.string("menu.settings.language")
             }
 
-            /// By default, Kyro's texts follow Telegram's language.
+            /// By default, KYROGRAM's texts follow Telegram's language.
             public static var languageFooter: Swift.String {
                 return WGLocalization.shared.string("menu.settings.languageFooter")
             }
@@ -9230,7 +9230,7 @@ public enum WGStrings {
                 return WGLocalization.shared.string("menu.settings.resetText")
             }
 
-            /// Reset all Kyro settings?
+            /// Reset all KYROGRAM settings?
             public static var resetTitle: Swift.String {
                 return WGLocalization.shared.string("menu.settings.resetTitle")
             }
@@ -9454,7 +9454,7 @@ public enum WGStrings {
                     return WGLocalization.shared.string("menu.tab.more.vpnInfo")
                 }
 
-                /// Kyro Settings
+                /// KYROGRAM Settings
                 public static var wraithgramSettings: Swift.String {
                     return WGLocalization.shared.string("menu.tab.more.wraithgramSettings")
                 }
@@ -9580,7 +9580,7 @@ public enum WGStrings {
                     return WGLocalization.shared.string("menu.tab.swiftgram.networkInfo")
                 }
 
-                /// Kyro Pro
+                /// KYROGRAM Pro
                 public static var pro: Swift.String {
                     return WGLocalization.shared.string("menu.tab.swiftgram.pro")
                 }
@@ -10129,7 +10129,7 @@ public enum WGStrings {
                 return WGLocalization.shared.string("security.accountSettings.copyPickerTitle")
             }
 
-            /// Ghost mode with its exceptions, delayed sending, protected chats, the secret folder and other chat lists are kept per account. Every other Kyro setting is sh...
+            /// Ghost mode with its exceptions, delayed sending, protected chats, the secret folder and other chat lists are kept per account. Every other KYROGRAM setting i...
             public static var footer: Swift.String {
                 return WGLocalization.shared.string("security.accountSettings.footer")
             }
@@ -10772,7 +10772,7 @@ public enum WGStrings {
         }
 
         public enum Menu {
-            /// backup keychain session account restore login code kyro
+            /// backup keychain session account restore login code kyrogram
             public static var keywords: Swift.String {
                 return WGLocalization.shared.string("sessionBackup.menu.keywords")
             }
@@ -10794,7 +10794,7 @@ public enum WGStrings {
                 return WGLocalization.shared.string("sessionBackup.removeFromApp.confirm")
             }
 
-            /// The session of {name} WILL BE REMOVED from Kyro. The session stays active on the server so that you can restore it later. A copy is saved to the Keychain first.
+            /// The session of {name} WILL BE REMOVED from KYROGRAM. The session stays active on the server so that you can restore it later. A copy is saved to the Keychain...
             public static func text(name: Swift.String) -> Swift.String {
                 return WGLocalization.shared.format("sessionBackup.removeFromApp.text", [("name", name)])
             }

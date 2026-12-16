@@ -1,8 +1,8 @@
 {
-  "core.import.invalidFormat": "Це не файл налаштувань Kyro, або файл пошкоджено.",
-  "core.import.unsupportedVersion": "Файл створено новішою версією Kyro (формат {version}). Оновіть застосунок, щоб імпортувати його.",
+  "core.import.invalidFormat": "Це не файл налаштувань KYROGRAM, або файл пошкоджено.",
+  "core.import.unsupportedVersion": "Файл створено новішою версією KYROGRAM (формат {version}). Оновіть застосунок, щоб імпортувати його.",
   "core.language.followTelegram": "Як у Telegram",
   "core.languageNativeName": "Українська",
   "core.requiresRestart": "Потрібен перезапуск",
-  "core.requiresRestartFooter": "Зміна застосується після перезапуску Kyro."
+  "core.requiresRestartFooter": "Зміна застосується після перезапуску KYROGRAM."
 }

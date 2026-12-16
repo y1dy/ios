@@ -30,8 +30,9 @@ workflows:
                 #!/usr/bin/env bash
                 set -euo pipefail
                 df -h /
-                xcodebuild -version
-                xcodebuild -version | grep -q "Xcode 27\." || { echo "ERROR: expected Xcode 27.x"; exit 1; }
+                XCODE_VER="$(xcodebuild -version)"
+                printf '%s\n' "$XCODE_VER"
+                printf '%s\n' "$XCODE_VER" | grep "Xcode 27\." >/dev/null || { echo "ERROR: expected Xcode 27.x"; exit 1; }
                 XCODE_DEV_DIR="$(xcode-select -p)"
                 XCODE_APP="${XCODE_DEV_DIR%/Contents/Developer}"
                 if [ -L /Applications/Xcode.app ] || [ ! -e /Applications/Xcode.app ]; then

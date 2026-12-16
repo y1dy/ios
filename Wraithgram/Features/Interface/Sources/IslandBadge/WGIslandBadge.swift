@@ -87,6 +87,7 @@ final class WGIslandBadge {
             window.hostView.containerView.addSubview(hostView)
             self.hostView = hostView
         }
+        hostView.isBundledBadge = !WGBadgeStore.isValidId(selection)
         hostView.image = WGBadgeStore.shared.image(selection: selection)
     }
 
@@ -162,6 +163,14 @@ private final class WGIslandBadgeHostView: UIView {
         }
     }
 
+    var isBundledBadge = true {
+        didSet {
+            if self.isBundledBadge != oldValue {
+                self.setNeedsLayout()
+            }
+        }
+    }
+
     var isAppActive = true {
         didSet {
             if self.isAppActive != oldValue {
@@ -192,7 +201,27 @@ private final class WGIslandBadgeHostView: UIView {
             return
         }
         self.imageView.isHidden = false
-        let badgeSize = WGBadgeDocument.canvasSize
-        self.imageView.frame = CGRect(origin: CGPoint(x: floorToScreenPixels((size.width - badgeSize.width) / 2.0), y: top), size: badgeSize)
+        let safeTop = self.window?.safeAreaInsets.top ?? WGIslandBadgeGeometry.systemSafeTop
+        let badgeSize: CGSize
+        let yOffset: CGFloat
+        if self.isBundledBadge {
+            if safeTop >= 59.0 {
+                badgeSize = CGSize(width: 122.0, height: 31.0)
+                yOffset = -4.5
+            } else {
+                badgeSize = CGSize(width: 108.0, height: 26.0)
+                yOffset = -2.0
+            }
+        } else {
+            badgeSize = WGBadgeDocument.canvasSize
+            yOffset = 0.0
+        }
+        self.imageView.frame = CGRect(
+            origin: CGPoint(
+                x: floorToScreenPixels((size.width - badgeSize.width) / 2.0),
+                y: floorToScreenPixels(top + yOffset)
+            ),
+            size: badgeSize
+        )
     }
 }
