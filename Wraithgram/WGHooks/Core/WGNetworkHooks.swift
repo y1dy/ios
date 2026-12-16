@@ -92,7 +92,7 @@ private let wgProxyPolicyRevisionPromise = ValuePromise<Int>(0, ignoreRepeated: 
 /// "Ghostgram (Wraithgram) 13.1.2", without upstream's build number ("13.1.2 (10) "). Applied in every
 /// process (app and extensions): each one's initConnection updates the same session, so an unmarked
 /// extension would undo the mark.
-private let wgClientMark = "(Kyrogram)"
+private let wgClientMark = "(Kyro)"
 
 func wgMarkedAppVersion(_ appVersion: String) -> String {
     let trimmed = appVersion.trimmingCharacters(in: .whitespaces)

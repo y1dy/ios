@@ -1,9 +1,9 @@
 /* Localized versions of Info.plist keys */
-"CFBundleDisplayName" = "Kyrogram"; /* WRAITH: app name */
+"CFBundleDisplayName" = "Kyro"; /* WRAITH: app name */
 "NSContactsUsageDescription" = "سيقوم تيليجرام برفع جهات الاتصال الخاصة بك باستمرار إلى خوادم التخزين السحابية ذات التشفير العالي لتتمكن من التواصل مع أصدقائك من خلال جميع أجهزتك."; /* WRAITH: Telegram's cloud, the name stays */
-"NSLocationWhenInUseUsageDescription" = "عندما ترغب في مشاركة مكانك مع أصدقائك، Kyrogram يحتاج لصلاحيات لعرض الخريطة لهم."; /* WRAITH: app name */
-"NSLocationAlwaysAndWhenInUseUsageDescription" = "عندما تختار أن تشارك مكانك بشكل حي مع أصدقائك في المحادثة، يحتاج Kyrogram إلى الوصول لموقعك في الخلفية حتى بعد إغلاق Kyrogram خلال فترة المشاركة."; /* WRAITH: app name */
-"NSLocationAlwaysUsageDescription" = "عندما تقوم بمشاركة موقعك مع أصدقائك، Kyrogram يحتاج إلى الصلاحية ليعرض لهم الخريطة. كما تحتاج لإعطاء Kyrogram الصلاحية لتتمكن من إرسال موقعك من ساعة آبل."; /* WRAITH: app name */
+"NSLocationWhenInUseUsageDescription" = "عندما ترغب في مشاركة مكانك مع أصدقائك، Kyro يحتاج لصلاحيات لعرض الخريطة لهم."; /* WRAITH: app name */
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "عندما تختار أن تشارك مكانك بشكل حي مع أصدقائك في المحادثة، يحتاج Kyro إلى الوصول لموقعك في الخلفية حتى بعد إغلاق Kyro خلال فترة المشاركة."; /* WRAITH: app name */
+"NSLocationAlwaysUsageDescription" = "عندما تقوم بمشاركة موقعك مع أصدقائك، Kyro يحتاج إلى الصلاحية ليعرض لهم الخريطة. كما تحتاج لإعطاء Kyro الصلاحية لتتمكن من إرسال موقعك من ساعة آبل."; /* WRAITH: app name */
 "NSCameraUsageDescription" = "نحتاج ذلك لتتمكن من التقاط وإرسال الصور والفيديوهات.";
 "NSPhotoLibraryUsageDescription" = "نحتاج ذلك لتتمكن من إرسال الصور والفيديوهات من ألبوم الصور.";
 "NSPhotoLibraryAddUsageDescription" = "نحتاج هذه الصلاحية لتتمكن من حفظ وسائطك في مكتبة الصور الخاصة بك.";

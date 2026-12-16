@@ -6,18 +6,13 @@
     {
       "layers" : [
         {
-          "name" : "StarHighlights",
-          "image-name" : "StarHighlights.svg",
+          "name" : "KyroWordmark",
+          "image-name" : "KyroWordmark.png",
           "glass" : true
         },
         {
-          "name" : "StarMidChrome",
-          "image-name" : "StarMidChrome.svg",
-          "glass" : false
-        },
-        {
-          "name" : "StarShadowChrome",
-          "image-name" : "StarShadowChrome.svg",
+          "name" : "AngelWings",
+          "image-name" : "AngelWings.png",
           "glass" : false
         }
       ],

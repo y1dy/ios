@@ -182,30 +182,30 @@ private func wgRenderBrandMark(size: CGFloat, cornerRadius: CGFloat, glyphSize: 
     }
 }
 
-/// Fallback when the asset catalog of this module is not linked into the app yet: a crisp
-/// 4-point star silhouette so the entry row is never blank.
+/// Fallback when the asset catalog of this module is not linked into the app yet: a sleek
+/// winged crest silhouette so the entry row is never blank.
 private func wgVectorGhost(size: CGSize, color: UIColor) -> UIImage? {
     let renderer = UIGraphicsImageRenderer(size: size)
     return renderer.image { rendererContext in
         let context = rendererContext.cgContext
         let cx = size.width / 2.0
         let cy = size.height / 2.0
-        let outer = min(size.width, size.height) * 0.44
-        let inner = outer * 0.28
+        let w = size.width * 0.44
+        let h = size.height * 0.34
 
-        let star = UIBezierPath()
-        star.move(to: CGPoint(x: cx, y: cy - outer))
-        star.addLine(to: CGPoint(x: cx + inner, y: cy - inner))
-        star.addLine(to: CGPoint(x: cx + outer, y: cy))
-        star.addLine(to: CGPoint(x: cx + inner, y: cy + inner))
-        star.addLine(to: CGPoint(x: cx, y: cy + outer))
-        star.addLine(to: CGPoint(x: cx - inner, y: cy + inner))
-        star.addLine(to: CGPoint(x: cx - outer, y: cy))
-        star.addLine(to: CGPoint(x: cx - inner, y: cy - inner))
-        star.close()
+        let wings = UIBezierPath()
+        wings.move(to: CGPoint(x: cx, y: cy + h * 0.65))
+        wings.addLine(to: CGPoint(x: cx - w * 0.14, y: cy - h * 0.15))
+        wings.addQuadCurve(to: CGPoint(x: cx - w, y: cy - h * 0.65), controlPoint: CGPoint(x: cx - w * 0.55, y: cy - h * 0.25))
+        wings.addQuadCurve(to: CGPoint(x: cx - w * 0.35, y: cy + h * 0.25), controlPoint: CGPoint(x: cx - w * 0.65, y: cy + h * 0.05))
+        wings.addLine(to: CGPoint(x: cx, y: cy + h * 0.65))
+        wings.addLine(to: CGPoint(x: cx + w * 0.35, y: cy + h * 0.25))
+        wings.addQuadCurve(to: CGPoint(x: cx + w, y: cy - h * 0.65), controlPoint: CGPoint(x: cx + w * 0.65, y: cy + h * 0.05))
+        wings.addQuadCurve(to: CGPoint(x: cx + w * 0.14, y: cy - h * 0.15), controlPoint: CGPoint(x: cx + w * 0.55, y: cy - h * 0.25))
+        wings.close()
 
         context.setFillColor(color.cgColor)
-        context.addPath(star.cgPath)
+        context.addPath(wings.cgPath)
         context.fillPath()
     }
 }
