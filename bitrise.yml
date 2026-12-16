@@ -10,9 +10,6 @@ app:
 
 workflows:
   build-ipa:
-    meta:
-      bitrise.io:
-        stack: osx-xcode-27.2.x
     steps:
       - activate-ssh-key:
           run_if: '{{getenv "SSH_RSA_PRIVATE_KEY" | ne ""}}'
@@ -33,7 +30,7 @@ workflows:
                 set -euo pipefail
                 df -h /
                 xcodebuild -version
-                xcodebuild -version | grep -q "Xcode 27\.2" || { echo "ERROR: expected Xcode 27.2 (select stack osx-xcode-27.2.x)"; exit 1; }
+                xcodebuild -version | grep -q "Xcode 27\." || { echo "ERROR: expected Xcode 27.x"; exit 1; }
                 XCODE_DEV_DIR="$(xcode-select -p)"
                 XCODE_APP="${XCODE_DEV_DIR%/Contents/Developer}"
                 if [ -L /Applications/Xcode.app ] || [ ! -e /Applications/Xcode.app ]; then
@@ -95,9 +92,6 @@ workflows:
           is_always_run: true
 
   quick-lean-check:
-    meta:
-      bitrise.io:
-        stack: osx-xcode-27.2.x
     steps:
       - activate-ssh-key:
           run_if: '{{getenv "SSH_RSA_PRIVATE_KEY" | ne ""}}'
