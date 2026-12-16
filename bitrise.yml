@@ -1,4 +1,5 @@
-format_version: "13"
+---
+format_version: "26"
 default_step_lib_source: https://github.com/bitrise-io/bitrise-steplib.git
 project_type: ios
 
@@ -11,10 +12,10 @@ app:
 workflows:
   build-ipa:
     steps:
-      - activate-ssh-key:
+      - activate-ssh-key@4:
           run_if: '{{getenv "SSH_RSA_PRIVATE_KEY" | ne ""}}'
-      - git-clone: {}
-      - script:
+      - git-clone@8: {}
+      - script@1:
           title: Initialize submodules
           inputs:
             - content: |
@@ -22,7 +23,7 @@ workflows:
                 set -euo pipefail
                 git submodule sync --recursive
                 git submodule update --init --recursive --jobs 8
-      - script:
+      - script@1:
           title: Verify Xcode, disk space, and Metal Toolchain
           inputs:
             - content: |
@@ -54,7 +55,7 @@ workflows:
                 fi
                 xcrun metal --version
                 xcrun -f metallib
-      - script:
+      - script@1:
           title: Write configuration
           inputs:
             - content: |
@@ -75,7 +76,7 @@ workflows:
                 config["bundle_id"] = os.environ["BUNDLE_ID"].strip()
                 json.dump(config, open("build-system/wraithgram-configuration.json", "w"), indent=2)
                 PY
-      - script:
+      - script@1:
           title: Build IPA
           inputs:
             - content: |
@@ -88,15 +89,15 @@ workflows:
                 [ -f build-output/ipa/Wraithgram-for-resign.ipa ] && cp -f build-output/ipa/Wraithgram-for-resign.ipa "$BITRISE_DEPLOY_DIR/"
                 [ -f "$WG_BUILD_LOG" ] && cp -f "$WG_BUILD_LOG" "$BITRISE_DEPLOY_DIR/"
                 exit "$status"
-      - deploy-to-bitrise-io:
+      - deploy-to-bitrise-io@3:
           is_always_run: true
 
   quick-lean-check:
     steps:
-      - activate-ssh-key:
+      - activate-ssh-key@4:
           run_if: '{{getenv "SSH_RSA_PRIVATE_KEY" | ne ""}}'
-      - git-clone: {}
-      - script:
+      - git-clone@8: {}
+      - script@1:
           title: Initialize submodules and check Lean targets
           inputs:
             - content: |
@@ -113,3 +114,8 @@ workflows:
                 [ -f build-system/wraithgram-configuration.json ] || cp build-system/wraithgram-configuration.example.json build-system/wraithgram-configuration.json
                 export WG_BAZEL_CACHE=""
                 build-system/WGBuild.sh --target=//submodules/TelegramCore/SyncCore:LeanSyncCoreC
+
+meta:
+  bitrise.io:
+    stack: osx-xcode-27.3.x
+    machine_type_id: g2.mac.large
