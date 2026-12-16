@@ -1,0 +1,121 @@
+format_version: "13"
+default_step_lib_source: https://github.com/bitrise-io/bitrise-steplib.git
+project_type: ios
+
+app:
+  envs:
+    - BUNDLE_ID: "com.y1dy.kyrogram"
+    - BUILD_NUMBER: "1"
+    - WG_BUILD_LOG: "build-output/wg-build.log"
+
+workflows:
+  build-ipa:
+    meta:
+      bitrise.io:
+        stack: osx-xcode-27.2.x
+    steps:
+      - activate-ssh-key:
+          run_if: '{{getenv "SSH_RSA_PRIVATE_KEY" | ne ""}}'
+      - git-clone: {}
+      - script:
+          title: Initialize submodules
+          inputs:
+            - content: |
+                #!/usr/bin/env bash
+                set -euo pipefail
+                git submodule sync --recursive
+                git submodule update --init --recursive --jobs 8
+      - script:
+          title: Verify Xcode, disk space, and Metal Toolchain
+          inputs:
+            - content: |
+                #!/usr/bin/env bash
+                set -euo pipefail
+                df -h /
+                xcodebuild -version
+                xcodebuild -version | grep -q "Xcode 27\.2" || { echo "ERROR: expected Xcode 27.2 (select stack osx-xcode-27.2.x)"; exit 1; }
+                XCODE_DEV_DIR="$(xcode-select -p)"
+                XCODE_APP="${XCODE_DEV_DIR%/Contents/Developer}"
+                if [ -L /Applications/Xcode.app ] || [ ! -e /Applications/Xcode.app ]; then
+                  sudo ln -sfn "$XCODE_APP" /Applications/Xcode.app
+                fi
+                if ! xcrun metal --version >/dev/null 2>&1; then
+                  if [ ! -d /Volumes/MetalToolchainCryptex ]; then
+                    METAL_DMG="$(ls -t /System/Library/AssetsV2/com_apple_MobileAsset_MetalToolchain/*.asset/AssetData/Restore/*.dmg 2>/dev/null | head -n 1 || true)"
+                    if [ -z "$METAL_DMG" ]; then
+                      xcodebuild -downloadComponent MetalToolchain
+                      METAL_DMG="$(ls -t /System/Library/AssetsV2/com_apple_MobileAsset_MetalToolchain/*.asset/AssetData/Restore/*.dmg 2>/dev/null | head -n 1 || true)"
+                    fi
+                    if [ -n "$METAL_DMG" ]; then
+                      hdiutil attach "$METAL_DMG" -mountpoint /Volumes/MetalToolchainCryptex -nobrowse -quiet || sudo hdiutil attach "$METAL_DMG" -mountpoint /Volumes/MetalToolchainCryptex -nobrowse -quiet || true
+                    fi
+                  fi
+                  METAL_REAL=/Volumes/MetalToolchainCryptex/Metal.xctoolchain/usr/bin/metal
+                  if [ -x "$METAL_REAL" ]; then
+                    sudo ln -sf "$METAL_REAL" "$(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain/usr/bin/metal"
+                  fi
+                fi
+                xcrun metal --version
+                xcrun -f metallib
+      - script:
+          title: Write configuration
+          inputs:
+            - content: |
+                #!/usr/bin/env bash
+                set -euo pipefail
+                mkdir -p build-output
+                python3 - <<'PY'
+                import json, os, sys
+                config = json.load(open("build-system/wraithgram-configuration.example.json"))
+                config.pop("_warning", None)
+                api_id = os.environ.get("TELEGRAM_API_ID", "").strip()
+                api_hash = os.environ.get("TELEGRAM_API_HASH", "").strip()
+                if not api_id or not api_hash or api_id == "8":
+                    print("ERROR: TELEGRAM_API_ID and TELEGRAM_API_HASH must be set (and not api_id 8) in Bitrise Secrets.", file=sys.stderr)
+                    sys.exit(1)
+                config["api_id"] = api_id
+                config["api_hash"] = api_hash
+                config["bundle_id"] = os.environ["BUNDLE_ID"].strip()
+                json.dump(config, open("build-system/wraithgram-configuration.json", "w"), indent=2)
+                PY
+      - script:
+          title: Build IPA
+          inputs:
+            - content: |
+                #!/usr/bin/env bash
+                set -uo pipefail
+                export WG_BAZEL_CACHE=""
+                build-system/WGBuildResign.sh "$BUILD_NUMBER"
+                status=$?
+                mkdir -p "$BITRISE_DEPLOY_DIR"
+                [ -f build-output/ipa/Wraithgram-for-resign.ipa ] && cp -f build-output/ipa/Wraithgram-for-resign.ipa "$BITRISE_DEPLOY_DIR/"
+                [ -f "$WG_BUILD_LOG" ] && cp -f "$WG_BUILD_LOG" "$BITRISE_DEPLOY_DIR/"
+                exit "$status"
+      - deploy-to-bitrise-io:
+          is_always_run: true
+
+  quick-lean-check:
+    meta:
+      bitrise.io:
+        stack: osx-xcode-27.2.x
+    steps:
+      - activate-ssh-key:
+          run_if: '{{getenv "SSH_RSA_PRIVATE_KEY" | ne ""}}'
+      - git-clone: {}
+      - script:
+          title: Initialize submodules and check Lean targets
+          inputs:
+            - content: |
+                #!/usr/bin/env bash
+                set -euo pipefail
+                git submodule sync --recursive
+                git submodule update --init --recursive --jobs 8
+                xcodebuild -version
+                XCODE_DEV_DIR="$(xcode-select -p)"
+                XCODE_APP="${XCODE_DEV_DIR%/Contents/Developer}"
+                if [ -L /Applications/Xcode.app ] || [ ! -e /Applications/Xcode.app ]; then
+                  sudo ln -sfn "$XCODE_APP" /Applications/Xcode.app
+                fi
+                [ -f build-system/wraithgram-configuration.json ] || cp build-system/wraithgram-configuration.example.json build-system/wraithgram-configuration.json
+                export WG_BAZEL_CACHE=""
+                build-system/WGBuild.sh --target=//submodules/TelegramCore/SyncCore:LeanSyncCoreC
