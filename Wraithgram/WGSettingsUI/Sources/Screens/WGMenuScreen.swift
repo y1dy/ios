@@ -465,10 +465,6 @@ private func wgBuildRootEntries(menuContext: WGMenuContext, state: WGMenuScreenS
 
     var categoryEntries: [WGMenuEntry] = []
     for (index, category) in WGMenuCategory.allCases.enumerated() {
-        // «Swiftgram» has its own row in Telegram's Settings, under «Wraithgram» (owner, 2026-11-09).
-        if category == .swiftgram {
-            continue
-        }
         if !wgMenuScreenHasContent(.category(category), menuContext: menuContext) {
             continue
         }

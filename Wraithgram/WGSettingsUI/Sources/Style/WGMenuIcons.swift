@@ -35,8 +35,6 @@ private final class WGMenuIconCache {
     // The tile is asked for by Telegram's Settings, which may build its rows off the main thread:
     // static lets are initialized once and thread-safely.
     private static let tile: UIImage? = wgRenderSettingsTile()
-    static let swiftgramTile: UIImage? = UIImage(bundleImageName: "WGSettingsUI/SwiftgramTile").flatMap { renderAttachAppIcon(iconImage: $0) }
-    static let swiftgramProTile: UIImage? = UIImage(bundleImageName: "WGSettingsUI/SwiftgramProTile").flatMap { renderAttachAppIcon(iconImage: $0) }
 
     func image(for icon: WGMenuIcon, color: UIColor) -> UIImage? {
         assert(Thread.isMainThread)
@@ -93,17 +91,6 @@ func wgMenuIcon(_ icon: WGMenuIcon, color: UIColor) -> UIImage? {
 /// The «Wraithgram» row in Telegram's Settings: the standard 30 pt tile, like its neighbours.
 public func wgSettingsTileIcon() -> UIImage? {
     return WGMenuIconCache.shared.settingsTile()
-}
-
-/// The «Swiftgram» and «Swiftgram Pro» rows under it (owner, 2026-11-09): Swiftgram's own Settings icons
-/// (Swiftgram/Telegram-iOS, `Swiftgram/SGSettingsUI/Images.xcassets`: SwiftgramSettings, SwiftgramPro),
-/// rasterized from their PDFs at the 30 pt tile size (owner, 2026-12-06).
-func wgSwiftgramTileIcon() -> UIImage? {
-    return WGMenuIconCache.swiftgramTile
-}
-
-func wgSwiftgramProTileIcon() -> UIImage? {
-    return WGMenuIconCache.swiftgramProTile
 }
 
 /// The mark in the root header: the plain ghost (owner, 2026-10-27: no tile, gradient or corners),
@@ -195,39 +182,30 @@ private func wgRenderBrandMark(size: CGFloat, cornerRadius: CGFloat, glyphSize: 
     }
 }
 
-/// Fallback when the asset catalog of this module is not linked into the app yet: a simple ghost
-/// (round head, wavy hem, two eyes) so the entry row is never blank.
+/// Fallback when the asset catalog of this module is not linked into the app yet: a crisp
+/// 4-point star silhouette so the entry row is never blank.
 private func wgVectorGhost(size: CGSize, color: UIColor) -> UIImage? {
     let renderer = UIGraphicsImageRenderer(size: size)
     return renderer.image { rendererContext in
         let context = rendererContext.cgContext
-        let width = size.width * 0.72
-        let height = size.height * 0.84
-        let originX = (size.width - width) / 2.0
-        let originY = (size.height - height) / 2.0
-        let radius = width / 2.0
+        let cx = size.width / 2.0
+        let cy = size.height / 2.0
+        let outer = min(size.width, size.height) * 0.44
+        let inner = outer * 0.28
 
-        let body = UIBezierPath()
-        body.move(to: CGPoint(x: originX, y: originY + radius))
-        body.addArc(withCenter: CGPoint(x: originX + radius, y: originY + radius), radius: radius, startAngle: CGFloat.pi, endAngle: 0.0, clockwise: true)
-        body.addLine(to: CGPoint(x: originX + width, y: originY + height))
-        let waves = 3
-        let waveWidth = width / CGFloat(waves)
-        for i in 0 ..< waves {
-            let startX = originX + width - CGFloat(i) * waveWidth
-            let endX = startX - waveWidth
-            body.addQuadCurve(to: CGPoint(x: endX, y: originY + height), controlPoint: CGPoint(x: (startX + endX) / 2.0, y: originY + height - waveWidth * 0.7))
-        }
-        body.close()
-
-        let eyeRadius = width * 0.1
-        let eyeY = originY + radius * 0.95
-        body.append(UIBezierPath(ovalIn: CGRect(x: originX + width * 0.32 - eyeRadius, y: eyeY - eyeRadius, width: eyeRadius * 2.0, height: eyeRadius * 2.4)))
-        body.append(UIBezierPath(ovalIn: CGRect(x: originX + width * 0.68 - eyeRadius, y: eyeY - eyeRadius, width: eyeRadius * 2.0, height: eyeRadius * 2.4)))
-        body.usesEvenOddFillRule = true
+        let star = UIBezierPath()
+        star.move(to: CGPoint(x: cx, y: cy - outer))
+        star.addLine(to: CGPoint(x: cx + inner, y: cy - inner))
+        star.addLine(to: CGPoint(x: cx + outer, y: cy))
+        star.addLine(to: CGPoint(x: cx + inner, y: cy + inner))
+        star.addLine(to: CGPoint(x: cx, y: cy + outer))
+        star.addLine(to: CGPoint(x: cx - inner, y: cy + inner))
+        star.addLine(to: CGPoint(x: cx - outer, y: cy))
+        star.addLine(to: CGPoint(x: cx - inner, y: cy - inner))
+        star.close()
 
         context.setFillColor(color.cgColor)
-        context.addPath(body.cgPath)
-        context.fillPath(using: .evenOdd)
+        context.addPath(star.cgPath)
+        context.fillPath()
     }
 }

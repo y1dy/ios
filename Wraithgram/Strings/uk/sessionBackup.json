@@ -13,7 +13,7 @@
   "sessionBackup.deleteOne.text": "Сесію {name} буде видалено з Keychain.",
   "sessionBackup.deleteOne.title": "Видалити 1 (одну) сесію?",
   "sessionBackup.lastBackup": "Останній бекап: {date}",
-  "sessionBackup.menu.keywords": "бекап резервна копія keychain сесія акаунт відновити вхід код swiftgram",
+  "sessionBackup.menu.keywords": "бекап резервна копія keychain сесія акаунт відновити вхід код kyrogram",
   "sessionBackup.menu.subtitle": "Сесії в Keychain пристрою: вхід без коду",
   "sessionBackup.menu.title": "Бекап акаунтів",
   "sessionBackup.notice": "Сесії зберігаються в Keychain цього пристрою й ніколи його не залишають. Щоб вони збереглися під час відновлення пристрою з копії, копія iOS має бути зашифрована.",

@@ -13,7 +13,7 @@
   "sessionBackup.deleteOne.text": "ستُحذف جلسة {name} من Keychain.",
   "sessionBackup.deleteOne.title": "حذف جلسة واحدة؟",
   "sessionBackup.lastBackup": "آخر نسخة: {date}",
-  "sessionBackup.menu.keywords": "نسخ احتياطي keychain جلسة حساب استعادة دخول رمز swiftgram",
+  "sessionBackup.menu.keywords": "نسخ احتياطي keychain جلسة حساب استعادة دخول رمز kyrogram",
   "sessionBackup.menu.subtitle": "الجلسات في Keychain الجهاز: الدخول بدون رمز",
   "sessionBackup.menu.title": "نسخ الحسابات احتياطيًا",
   "sessionBackup.notice": "تُخزَّن الجلسات في Keychain هذا الجهاز ولا تغادره أبدًا. للاحتفاظ بها عند استعادة الجهاز من نسخة احتياطية يجب أن تكون نسخة iOS مشفّرة.",

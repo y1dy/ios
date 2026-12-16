@@ -13,7 +13,7 @@
   "sessionBackup.deleteOne.text": "The session of {name} will be deleted from the Keychain.",
   "sessionBackup.deleteOne.title": "Delete 1 (one) session?",
   "sessionBackup.lastBackup": "Last backup: {date}",
-  "sessionBackup.menu.keywords": "backup keychain session account restore login code swiftgram",
+  "sessionBackup.menu.keywords": "backup keychain session account restore login code kyrogram",
   "sessionBackup.menu.subtitle": "Sessions in this device's Keychain: sign back in without a code",
   "sessionBackup.menu.title": "Account backup",
   "sessionBackup.notice": "Sessions are stored in this device's Keychain and never leave it. To keep them when you restore a device from a backup, the OS backup must be encrypted.",

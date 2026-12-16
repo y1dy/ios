@@ -1931,13 +1931,13 @@ plist_fragment(
     <key>NSFaceIDUsageDescription</key>
     <string>You can use Face ID to unlock the app.</string>
     <key>NSLocationAlwaysUsageDescription</key>
-    <string>When you send your location to your friends, Wraithgram needs access to show them a map. You also need this to send locations from an Apple Watch.</string> <!-- WRAITH: app name -->
+    <string>When you send your location to your friends, Kyrogram needs access to show them a map. You also need this to send locations from an Apple Watch.</string> <!-- WRAITH: app name -->
     <key>NSLocationWhenInUseUsageDescription</key>
-    <string>When you send your location to your friends, Wraithgram needs access to show them a map.</string> <!-- WRAITH: app name -->
+    <string>When you send your location to your friends, Kyrogram needs access to show them a map.</string> <!-- WRAITH: app name -->
     <key>NSMicrophoneUsageDescription</key>
     <string>We need this so that you can record and share voice messages and videos with sound.</string>
     <key>NSMotionUsageDescription</key>
-    <string>When you send your location to your friends, Wraithgram needs access to show them a map.</string> <!-- WRAITH: app name -->
+    <string>When you send your location to your friends, Kyrogram needs access to show them a map.</string> <!-- WRAITH: app name -->
     <key>NSPhotoLibraryAddUsageDescription</key>
     <string>We need this so that you can share photos and videos from your photo library.</string>
     <key>NSPhotoLibraryUsageDescription</key>
@@ -2050,7 +2050,7 @@ plist_fragment(
                 <string>public.data</string>
             </array>
             <key>UTTypeDescription</key>
-            <string>Wraithgram Mask</string>
+            <string>Kyrogram Mask</string>
             <key>UTTypeIdentifier</key>
             <string>org.wraithgram.mask</string>
             <key>UTTypeTagSpecification</key>
@@ -2069,7 +2069,7 @@ plist_fragment(
                 <string>public.data</string>
             </array>
             <key>UTTypeDescription</key>
-            <string>Wraithgram Badge</string>
+            <string>Kyrogram Badge</string>
             <key>UTTypeIdentifier</key>
             <string>org.wraithgram.badge</string>
             <key>UTTypeTagSpecification</key>
